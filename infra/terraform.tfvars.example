@@ -1,0 +1,34 @@
+# Copie este archivo como terraform.tfvars para trabajar localmente:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# El archivo contiene únicamente configuración de desarrollo. No agregue
+# AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, tokens ni otros secretos:
+# el provider debe autenticarse mediante la cadena estándar de credenciales
+# de AWS, un perfil local no versionado o un rol de ejecución.
+
+region  = "us-east-1"
+project = "orders-api"
+
+# El valor debe coincidir con la convención del ambiente. Para desarrollo
+# se utiliza dev; en otros despliegues puede emplearse test, staging o prod.
+environment = "dev"
+
+# Un valor vacío delega el nombre al módulo, que resolverá orders-dev.
+# También puede fijarse un nombre explícito, por ejemplo:
+# table_name = "orders-dev-us-east-1"
+table_name = ""
+
+# Estas etiquetas se combinan con las etiquetas comunes de la composición.
+# Ajuste los valores a la propiedad y al centro de costos de su organización.
+tags = {
+  Owner               = "backend-training"
+  CostCenter          = "engineering"
+  DataClassification  = "internal"
+  ManagedBy           = "terraform"
+}
+
+# La tabla siempre se crea con cifrado del lado del servidor y recuperación
+# a un punto en el tiempo. Esta opción controla únicamente la protección
+# contra eliminación de DynamoDB. Para un ambiente efímero de desarrollo se
+# permite destruirla; en ambientes persistentes debe cambiarse a true.
+deletion_protection_enabled = false
